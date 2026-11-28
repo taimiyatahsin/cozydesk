@@ -79,13 +79,13 @@
       </div>
       <div class="tab" id="tab-tasks">
         <h2>Tasks</h2>
-        <div class="row"><input id="taskText" placeholder="New task…"><select id="taskPrio"><option value="high">High</option><option value="med" selected>Medium</option><option value="low">Low</option></select><input type="date" id="taskDue"><button id="addTask">Add</button></div>
+        <div class="row"><input id="taskText" maxlength="180" aria-label="New task" placeholder="New task…"><select id="taskPrio"><option value="high">High</option><option value="med" selected>Medium</option><option value="low">Low</option></select><input type="date" id="taskDue"><button id="addTask">Add</button></div>
         <ul id="taskList"></ul>
       </div>
       <div class="tab" id="tab-notes">
         <h2>Notes</h2>
         <div class="row"><input id="noteSearch" placeholder="Search notes…"></div>
-        <textarea id="noteText" placeholder="Write a quick note (auto-saved locally)…"></textarea>
+        <textarea id="noteText" maxlength="3000" aria-label="Write a note" placeholder="Write a quick note (auto-saved locally)…"></textarea>
         <div class="row"><button id="addNote">Save note</button></div>
         <ul id="noteList" class="privatable"></ul>
       </div>
@@ -112,7 +112,7 @@
     </section>
   </main>
 </div>
-<script src="app.js?v=20261128g"></script>
+<script src="app.js?v=20261129a"></script>
 <script src="extra.js?v=20261128c"></script>
 <script src="extra2.js?v=20261127d"></script>
 <script src="pwa.js?v=20261127a"></script>
