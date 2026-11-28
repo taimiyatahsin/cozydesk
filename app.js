@@ -311,11 +311,12 @@ $('#backupFile').onchange = async (event) => {
   try {
     const backup = JSON.parse(await file.text());
     const data = backup && backup.data;
+    const invalidExtensions = ['ext','ext2','ext3'].some(key => data && data[key] !== undefined && (!data[key] || typeof data[key] !== 'object' || Array.isArray(data[key])));
+    const invalidMode = data && data.mode !== undefined && (!data.mode || typeof data.mode !== 'object' || Array.isArray(data.mode));
     if (backup.app !== 'CozyDesk' || backup.version !== 1 || !data ||
         typeof data !== 'object' || Array.isArray(data) ||
         (data.tasks !== undefined && !Array.isArray(data.tasks)) ||
-        (data.notes !== undefined && !Array.isArray(data.notes)) ||
-        (['ext','ext2','ext3'].some(key => data[key] !== undefined && (!data[key] || typeof data[key] !== 'object' || Array.isArray(data[key]))) || (data.mode !== undefined && (!data.mode || typeof data.mode !== 'object' || Array.isArray(data.mode)))) {
+        (data.notes !== undefined && !Array.isArray(data.notes)) || invalidExtensions || invalidMode) {
       throw new Error('Unsupported backup format');
     }
     if (!confirm('Restore this CozyDesk backup? Current data on this device will be replaced.')) return;
