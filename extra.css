@@ -600,6 +600,7 @@ nav .quick-modes button.on,nav .quick-modes button.active{
 #pet svg#bunny.bunny-artwork-refresh .bunny-nose{
   filter:drop-shadow(0 1px 1px rgba(193,111,145,.2))
 }
+#pet svg#bunny.bunny-artwork-refresh .bunny-nose-glint{pointer-events:none;filter:blur(.12px)}
 #pet svg#bunny.bunny-artwork-refresh .mouth-happy{
   stroke:#765665;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round
 }
