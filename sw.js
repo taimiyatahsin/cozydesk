@@ -1,4 +1,4 @@
-const CACHE = 'cozydesk-shell-v20';
+const CACHE = 'cozydesk-shell-v21';
 const CORE = [
   './',
   './index.html',
