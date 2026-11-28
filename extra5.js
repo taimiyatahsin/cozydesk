@@ -6,27 +6,38 @@
   const style=document.createElement('style');
   style.textContent=`
     /* Privacy mode must cover editable personal content, not only saved lists. */
-    body.private #taskText,
-    body.private #taskPrio,
-    body.private #taskDue,
-    body.private #noteSearch,
-    body.private #noteText,
-    body.private #taskFilterPanel,
-    body.private #tab-planner input,
-    body.private #tab-planner select,
-    body.private #tab-planner textarea,
-    body.private #tab-planner ul,
-    body.private #tab-planner #achievements,
+    /* Privacy mode masks both saved content and the fields used to edit it. */
+    body.private #taskText,body.private #taskPrio,body.private #taskDue,
+    body.private #taskList,body.private #taskFilterPanel,
+    body.private #noteSearch,body.private #noteText,body.private #noteList,
+    body.private #tab-planner .planner-card>*:not(h3),
+    body.private #tab-planner .planner-hero p,
+    body.private #tab-faith,body.private #tab-wellness,
+    body.private #tab-calendar,body.private #tab-study,
+    body.private #tab-alarms,body.private #tab-clock,
     body.private .cozy-command-dialog .cozy-command-head input,
-    body.private .cozy-command-dialog .cozy-command-results{
-      filter:blur(9px)!important;
+    body.private .cozy-command-dialog .cozy-command-results,
+    body.private .privatable{
+      filter:blur(12px)!important;
       user-select:none!important;
       pointer-events:none!important
     }
     body.private #tab-planner .planner-card h3,
-    body.private #tab-planner .planner-hero{filter:none!important}
+    body.private #tab-planner .planner-hero,
+    body.private #tab-planner .planner-hero h2{filter:none!important}
     body.private #tab-notes #noteText{caret-color:transparent}
+    /* Wardrobe colors change the bow itself, not just the surrounding panel. */
+    body[data-bunny-outfit="pink"] #bunnyBow path:first-child{fill:#ff78a5!important}
+    body[data-bunny-outfit="lavender"] #bunnyBow path:first-child{fill:#b7a0e8!important;stroke:#9178c7!important}
+    body[data-bunny-outfit="mint"] #bunnyBow path:first-child{fill:#8fcdb1!important;stroke:#69ad8d!important}
+    body[data-bunny-outfit="peach"] #bunnyBow path:first-child{fill:#f4b18e!important;stroke:#d98d70!important}
+    body[data-bunny-outfit="lavender"] #bunnyBow circle{fill:#e4d9ff!important}
+    body[data-bunny-outfit="mint"] #bunnyBow circle{fill:#d4f2df!important}
+    body[data-bunny-outfit="peach"] #bunnyBow circle{fill:#ffe0c9!important}
+    #bunnyBow{transform-box:fill-box;transform-origin:center;animation:bunnyBowBob 3.6s ease-in-out infinite}
+    @keyframes bunnyBowBob{0%,100%{rotate:-1deg}50%{rotate:2deg}}
     @media(prefers-reduced-motion:reduce){
+      #bunnyBow{animation:none!important}
       body.private #taskText,body.private #noteText,body.private #tab-planner input,
       body.private #tab-planner select,body.private #tab-planner textarea{transition:none!important}
     }
