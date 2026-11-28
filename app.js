@@ -211,7 +211,7 @@ function renderNotes() {
   $('#noteList').innerHTML = list.map((n) => `<li data-id="${n.id}"><span class="grow">${n.pin ? '📌 ' : ''}${esc(n.text)}</span><button class="pin">Pin</button><button class="del">✕</button></li>`).join('');
   renderStats();
 }
-$('#noteText').value = localStorage.getItem('cozydesk.draft') || '';
+try { $('#noteText').value = localStorage.getItem('cozydesk.draft') || ''; } catch (err) { $('#noteText').value = ''; console.warn('CozyDesk draft is unavailable:', err); }
 $('#noteText').oninput = (e) => { try { localStorage.setItem('cozydesk.draft', e.target.value); } catch (err) { console.warn('CozyDesk draft could not be saved:', err); } }; // auto-save draft
 $('#noteSearch').oninput = renderNotes;
 $('#addNote').onclick = () => {
