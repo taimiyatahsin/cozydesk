@@ -1,4 +1,4 @@
-const CACHE = 'cozydesk-shell-v17';
+const CACHE = 'cozydesk-shell-v18';
 const CORE = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const CORE = [
   './extra.js',
   './extra2.js',
   './extra3.js',
+  './extra4.js',
   './manifest.webmanifest',
   './pwa.js',
   './assets/cozydesk-app-icon.svg',
