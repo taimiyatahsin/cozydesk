@@ -2,14 +2,26 @@
 /* CozyDesk part 2: Room, Calendar, Alarms, Study, Clock, Game */
 const XD = { events: [], alarms: [], study: {}, zones: ['Asia/Dhaka', 'Europe/London', 'America/New_York', 'Europe/Amsterdam'], theme: 'maroon', best: 0, days: [], goal: 120, lastFired: '' };
 const X = (S.ext = Object.assign({}, XD, S.ext || {}));
-X.events = Array.isArray(X.events) ? X.events : [];
-X.alarms = Array.isArray(X.alarms) ? X.alarms : [];
-X.zones = Array.isArray(X.zones) ? X.zones.filter(z => typeof z === 'string') : [...XD.zones];
-X.days = Array.isArray(X.days) ? X.days.filter(d => typeof d === 'string') : [];
+const validDate = d => typeof d === 'string' && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(d) && !Number.isNaN(Date.parse(d + 'T00:00:00'));
+const validTime = t => typeof t === 'string' && /^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(t);
+const validZone = z => { if (typeof z !== 'string' || z.length > 80) return false; try { new Intl.DateTimeFormat('en', { timeZone: z }); return true; } catch (_) { return false; } };
+X.events = (Array.isArray(X.events) ? X.events : []).filter(e => e && typeof e === 'object' && typeof e.title === 'string' && validDate(e.date)).map((e,i) => ({ id: /^[a-zA-Z0-9_-]{1,80}$/.test(String(e.id || '')) ? String(e.id) : 'event-' + i, title: e.title.slice(0,160), date: e.date, type: ['Exam','Assignment','Birthday','Reminder'].includes(e.type) ? e.type : 'Reminder' }));
+X.alarms = (Array.isArray(X.alarms) ? X.alarms : []).filter(a => a && typeof a === 'object' && validTime(a.time)).map((a,i) => ({ id: /^[a-zA-Z0-9_-]{1,80}$/.test(String(a.id || '')) ? String(a.id) : 'alarm-' + i, time: a.time, label: String(a.label || 'Alarm').slice(0,100), daily: !!a.daily, on: !!a.on }));
+X.zones = [...new Set((Array.isArray(X.zones) ? X.zones : [...XD.zones]).filter(validZone))];
+if (!X.zones.length) X.zones = [...XD.zones];
+X.days = Array.isArray(X.days) ? [...new Set(X.days.filter(validDate))] : [];
 X.study = X.study && typeof X.study === 'object' && !Array.isArray(X.study) ? X.study : {};
+Object.keys(X.study).forEach(day => {
+  if (!validDate(day) || !X.study[day] || typeof X.study[day] !== 'object' || Array.isArray(X.study[day])) { delete X.study[day]; return; }
+  Object.keys(X.study[day]).forEach(subject => {
+    const seconds = Number(X.study[day][subject]);
+    if (!subject.trim() || !Number.isFinite(seconds) || seconds < 0) delete X.study[day][subject];
+    else X.study[day][subject] = Math.min(86400, Math.round(seconds));
+  });
+});
 X.goal = Number.isFinite(+X.goal) && +X.goal >= 10 ? +X.goal : 120;
 X.best = Number.isFinite(+X.best) ? Math.max(0, +X.best) : 0;
-X.activeStudy = X.activeStudy && typeof X.activeStudy.subject === 'string' && Number.isFinite(+X.activeStudy.startedAt) ? X.activeStudy : null;
+X.activeStudy = X.activeStudy && typeof X.activeStudy.subject === 'string' && Number.isFinite(+X.activeStudy.startedAt) && +X.activeStudy.startedAt <= Date.now() ? { subject: X.activeStudy.subject.slice(0,100), startedAt: +X.activeStudy.startedAt } : null;
 const sv = () => { S.ext = X; save(); };
 const today = () => new Date().toLocaleDateString('en-CA');
 const shout = (t, ms = 5000) => { const b = $('#bubble'); b.textContent = t; b.classList.add('show'); clearTimeout(hideT); hideT = setTimeout(() => b.classList.remove('show'), ms); };
