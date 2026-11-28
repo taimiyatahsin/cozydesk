@@ -212,7 +212,7 @@ function renderNotes() {
   renderStats();
 }
 $('#noteText').value = localStorage.getItem('cozydesk.draft') || '';
-$('#noteText').oninput = (e) => localStorage.setItem('cozydesk.draft', e.target.value); // auto-save draft
+$('#noteText').oninput = (e) => { try { localStorage.setItem('cozydesk.draft', e.target.value); } catch (err) { console.warn('CozyDesk draft could not be saved:', err); } }; // auto-save draft
 $('#noteSearch').oninput = renderNotes;
 $('#addNote').onclick = () => {
   const text = $('#noteText').value.trim(); if (!text) return;
@@ -244,7 +244,7 @@ function done() {
   if ('Notification' in window && Notification.permission === 'granted') {
     try { new Notification('CozyDesk', { body: msg, silent: true }); } catch (_) {}
   }
-  secs = total; $('#clock').textContent = fmt(secs);
+  secs = 0; $('#clock').textContent = fmt(secs); $('#tStart').textContent = 'Start again';
 }
 $('#tStart').onclick = () => {
   if (tick) {
@@ -262,8 +262,14 @@ $('#tStart').onclick = () => {
     secs = Math.max(0, Math.ceil((timerEndAt - Date.now()) / 1000));
     $('#clock').textContent = fmt(secs);
     if (secs <= 0) done();
-  }, 250);
+  }, 1000);
 };
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || !tick) return;
+  secs = Math.max(0, Math.ceil((timerEndAt - Date.now()) / 1000));
+  $('#clock').textContent = fmt(secs);
+  if (secs <= 0) done();
+});
 $('#tFocus').onclick = () => setTimer(25, true);
 $('#tBreak').onclick = () => setTimer(5, false);
 $('#tReset').onclick = () => setTimer(total / 60, isFocus);
