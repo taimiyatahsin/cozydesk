@@ -6,6 +6,7 @@
   if(!panel||!nav)return;
   const style=document.createElement('style');
   style.textContent=`
+  #taskList li[hidden]{display:none!important}
   #taskFilterPanel{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:4px 0 12px;padding:10px;border:1px solid #f0dce8;border-radius:16px;background:linear-gradient(120deg,#fff8fc,#f7f3ff)}
   #taskFilterPanel input{flex:1 1 180px;min-width:0}
   #taskFilterPanel select{flex:0 1 130px;min-width:110px}
