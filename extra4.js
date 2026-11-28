@@ -43,8 +43,8 @@
   const addResult=(kind,label,sub,icon,run)=>({kind,label,sub,icon,run});
   function collect(q){
     const out=tabs();
-    if(typeof S!=='undefined'&&Array.isArray(S.tasks))S.tasks.forEach(t=>{if(!q||t.text.toLowerCase().includes(q))out.push(addResult('task',t.text,t.done?'Completed task':'Task · '+(t.prio||'medium')+' priority','☑',()=>{const b=nav.querySelector('[data-tab="tasks"]');if(b)b.click();setTimeout(()=>focusItem('#taskList',t.id),60)}))});
-    if(typeof S!=='undefined'&&Array.isArray(S.notes))S.notes.forEach(n=>{if(!q||n.text.toLowerCase().includes(q))out.push(addResult('note',n.text,'Saved note'+(n.pin?' · Pinned':''),'📔',()=>{const b=nav.querySelector('[data-tab="notes"]');if(b)b.click();setTimeout(()=>focusItem('#noteList',n.id),60)}))});
+    if(!document.body.classList.contains('private')&&typeof S!=='undefined'&&Array.isArray(S.tasks))S.tasks.forEach(t=>{if(!q||t.text.toLowerCase().includes(q))out.push(addResult('task',t.text,t.done?'Completed task':'Task · '+(t.prio||'medium')+' priority','☑',()=>{const b=nav.querySelector('[data-tab="tasks"]');if(b)b.click();setTimeout(()=>focusItem('#taskList',t.id),60)}))});
+    if(!document.body.classList.contains('private')&&typeof S!=='undefined'&&Array.isArray(S.notes))S.notes.forEach(n=>{if(!q||n.text.toLowerCase().includes(q))out.push(addResult('note',n.text,'Saved note'+(n.pin?' · Pinned':''),'📔',()=>{const b=nav.querySelector('[data-tab="notes"]');if(b)b.click();setTimeout(()=>focusItem('#noteList',n.id),60)}))});
     return out.filter(x=>(x.label+' '+x.sub).toLowerCase().includes(q)).slice(0,45);
   }
   function focusItem(list,id){
@@ -59,11 +59,12 @@
     syncActive();
   }
   function syncActive(){[...results.children].forEach((el,i)=>{el.setAttribute('aria-selected',String(i===active));if(i===active)el.scrollIntoView({block:'nearest'})})}
-  function open(){backdrop.classList.add('open');draw();input.value='';draw();setTimeout(()=>input.focus(),0)}
+  function open(){backdrop.classList.add('open');input.value='';draw();setTimeout(()=>input.focus(),0)}
   function close(){backdrop.classList.remove('open');trigger.focus()}
   trigger.addEventListener('click',open);
   backdrop.addEventListener('click',e=>{if(e.target===backdrop)close()});
   input.addEventListener('input',draw);
+  backdrop.addEventListener('keydown',e=>{if(e.key==='Tab'){const focusables=[...backdrop.querySelectorAll('input,button:not([disabled])')];if(!focusables.length)return;const first=focusables[0],last=focusables[focusables.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
   input.addEventListener('keydown',e=>{
     if(e.key==='ArrowDown'){e.preventDefault();active=Math.min(items.length-1,active+1);syncActive()}
     if(e.key==='ArrowUp'){e.preventDefault();active=Math.max(0,active-1);syncActive()}
