@@ -2,7 +2,7 @@
 /* CozyDesk part 3: Faith & Reflection, Wellness, optional private tracker */
 const E = (S.ext2 = S.ext2 || {});
 E.faith = Object.assign({ on: false, rel: 'none', lat: '', lng: '', tz: '', method: 'karachi', asr: 1, lead: 0, pray: false, custom: [], last: '' }, E.faith);
-E.faith.custom = Array.isArray(E.faith.custom) ? E.faith.custom.filter(x => x && /^([01]\\d|2[0-3]):[0-5]\\d$/.test(x.time) && typeof x.label === 'string') : [];
+E.faith.custom = Array.isArray(E.faith.custom) ? E.faith.custom.filter(x => x && /^([01]\\d|2[0-3]):[0-5]\\d$/.test(x.time) && typeof x.label === 'string').map((x,i) => ({ id: /^[a-zA-Z0-9_-]{1,80}$/.test(String(x.id || '')) ? String(x.id) : 'faith-' + i, time: x.time, label: x.label.slice(0,100) })) : [];
 E.faith.lead = Math.min(60, Math.max(0, Number(E.faith.lead) || 0));
 const WELL_DEFAULTS = { water: { on: false, min: 60 }, stretch: { on: false, min: 60 }, eyes: { on: false, min: 20 }, screen: { on: false, min: 90 }, breathe: { on: false, min: 120 }, sleep: { on: false, time: '23:00' } };
 E.well = E.well && typeof E.well === 'object' ? E.well : {};
