@@ -6,6 +6,10 @@
   const stage=document.querySelector('#bunnyStage');
   const pet=document.querySelector('#pet');
   if(!stage||!pet)return;
+  // Home's mood selector sets data-mood="sleep" without toggling body.sleepy.
+  const syncHomeSleep=()=>document.body.classList.toggle('cozy-home-sleep',stage.dataset.mood==='sleep');
+  new MutationObserver(syncHomeSleep).observe(stage,{attributes:true,attributeFilter:['data-mood']});
+  syncHomeSleep();
   const bed=document.createElement('div');
   bed.className='cozy-sleep-bed';
   bed.setAttribute('aria-hidden','true');
