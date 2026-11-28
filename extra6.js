@@ -31,19 +31,17 @@
     body.sleepy .star-one{right:88px;top:30px;font-size:15px}
     body.sleepy .star-two{right:25px;top:85px;font-size:30px;animation-delay:.8s}
     body.sleepy .star-three{left:32px;top:42px;font-size:18px;animation-delay:1.4s}
-    body.sleepy #bunny{position:relative;z-index:2;transform:translateX(-38px) translateY(8px) scale(.88);transform-origin:center bottom;transition:transform .7s}
+    body.sleepy #bunny{position:relative;z-index:2;transform:translateX(-46px) translateY(10px) scale(.82);transform-origin:center bottom;transition:transform .7s}
     body.sleepy .cozy-sleep-bed{display:block;position:absolute;z-index:2;width:124px;height:88px;right:8px;bottom:16px;filter:drop-shadow(0 8px 9px #17172d55)}
     .sleep-bed-head{position:absolute;left:9px;right:4px;top:8px;height:54px;border-radius:19px 19px 13px 13px;background:linear-gradient(145deg,#c9b9e9,#8f82b7);border:2px solid #e1d5f4}
     .sleep-pillow{position:absolute;left:18px;top:17px;width:43px;height:31px;border-radius:13px;background:linear-gradient(145deg,#fff8ff,#e9dff5);box-shadow:inset 0 -3px 0 #d6c8e8}
     .sleep-duvet{position:absolute;left:48px;right:0;top:30px;height:47px;border-radius:19px 12px 15px 13px;background:linear-gradient(145deg,#f4c5dc,#c58eaf);border:2px solid #f9e0ed;color:#fff5fa;display:flex;align-items:center;justify-content:space-around;font-size:13px}
     .sleep-duvet i{font-style:normal;font-size:19px;color:#fff0bf}
     .sleep-bed-foot{position:absolute;left:4px;right:0;bottom:1px;height:13px;border-radius:5px;background:linear-gradient(90deg,#987ba9,#c09abf);box-shadow:0 3px 0 #6d5b83}
-    body.sleepy #bunny .eyes-happy,body.sleepy #bunny .eyes-focus,body.sleepy #bunny .eyes-shy,body.sleepy #bunny .eyes-surprised{display:none!important}
-    body.sleepy #bunny .eyes-sleep{display:block!important}
-    body.sleepy #bunny .mouth-happy,body.sleepy #bunny .mouth-focus,body.sleepy #bunny .mouth-shy,body.sleepy #bunny .mouth-surprised{display:none!important}
-    body.sleepy #bunny .mouth-sleep{display:block!important}
-    body.sleepy #bunny .sleepy-blanket,body.sleepy #bunny .sleepy-nightcap{display:block!important}
-    body.sleepy #bunnyStage .bunny-zzz-layer{display:block!important;z-index:3}
+    body.sleepy #bunnyStage .eyes-happy,body.sleepy #bunnyStage .eyes-focus,body.sleepy #bunnyStage .eyes-shy,body.sleepy #bunnyStage .eyes-surprised,
+    body.sleepy #bunnyStage .mouth-happy,body.sleepy #bunnyStage .mouth-focus,body.sleepy #bunnyStage .mouth-shy,body.sleepy #bunnyStage .mouth-surprised{display:none!important}
+    body.sleepy #bunnyStage .eyes-sleep,body.sleepy #bunnyStage .mouth-sleep{display:block!important}
+    body.sleepy #bunnyStage .bunny-zzz-layer{display:block!important;z-index:4}
     body.sleepy #pet{background:linear-gradient(145deg,#e7e2f6,#d8d0ea)!important;border-color:#c8bddf!important;transition:background .7s}
     body.sleepy #pet .bunny-mood-status{background:#f7f3ff!important;color:#625879!important;border-color:#cfc4e5!important}
     body.sleepy #pet .home-bunny-moods{background:#f6f1ff!important}
