@@ -13,12 +13,12 @@ function loadState() {
       xp: Number.isFinite(+raw.xp) ? Math.max(0, +raw.xp) : 0,
       pomos: Number.isFinite(+raw.pomos) ? Math.max(0, +raw.pomos) : 0,
       tasks: tasks.filter(t => t && typeof t.text === 'string').map((t, i) => ({
-        id: safeId(t.id, 'task-' + i), text: t.text,
+        id: safeId(t.id, 'task-' + i), text: t.text.slice(0, 180),
         prio: ['high','med','low'].includes(t.prio) ? t.prio : 'med',
         due: typeof t.due === 'string' ? t.due : '', done: !!t.done
       })),
       notes: notes.filter(n => n && typeof n.text === 'string').map((n, i) => ({
-        id: safeId(n.id, 'note-' + i), text: n.text, pin: !!n.pin,
+        id: safeId(n.id, 'note-' + i), text: n.text.slice(0, 3000), pin: !!n.pin,
         at: Number.isFinite(+n.at) ? +n.at : Date.now()
       })),
       mode: { ...def.mode, ...(raw.mode && typeof raw.mode === 'object' ? raw.mode : {}) }
@@ -217,7 +217,7 @@ $('#noteSearch').oninput = renderNotes;
 $('#addNote').onclick = () => {
   const text = $('#noteText').value.trim(); if (!text) return;
   S.notes.push({ id: uid(), text, pin: false, at: Date.now() });
-  $('#noteText').value = ''; localStorage.removeItem('cozydesk.draft'); save(); renderNotes(); say('note', true);
+  $('#noteText').value = ''; try { localStorage.removeItem('cozydesk.draft'); } catch (err) { console.warn('CozyDesk draft could not be cleared:', err); } save(); renderNotes(); say('note', true);
 };
 $('#noteList').onclick = (e) => {
   const li = e.target.closest('li'); if (!li) return;
