@@ -2,6 +2,7 @@
 const $ = (s) => document.querySelector(s);
 const KEY = 'cozydesk.v1';
 const def = { xp: 0, tasks: [], notes: [], pomos: 0, mode: { sleepy: false, focus: false, quiet: false, privacy: false } };
+const safeId = (value, fallback) => /^[a-zA-Z0-9_-]{1,80}$/.test(String(value || '')) ? String(value) : fallback;
 function loadState() {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || '{}');
@@ -32,7 +33,6 @@ const save = () => {
   catch (err) { console.warn('CozyDesk could not save local data:', err); }
 };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-const safeId = (value, fallback) => /^[a-zA-Z0-9_-]{1,80}$/.test(String(value || '')) ? String(value) : fallback;
 const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /* ---------- Bunny ---------- */
