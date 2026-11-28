@@ -7,8 +7,16 @@
   const pet=document.querySelector('#pet');
   if(!stage||!pet)return;
   // Home's mood selector sets data-mood="sleep" without toggling body:is(.sleepy,.cozy-home-sleep).
-  const syncHomeSleep=()=>document.body.classList.toggle('cozy-home-sleep',stage.dataset.mood==='sleep');
+  const syncHomeSleep=()=>{
+    const sleeping=stage.dataset.mood==='sleep';
+    document.body.classList.toggle('cozy-home-sleep',sleeping);
+  };
+  // Observe the actual Home bunny mood and listen to the mood control as a fallback.
   new MutationObserver(syncHomeSleep).observe(stage,{attributes:true,attributeFilter:['data-mood']});
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('.home-mood-btn[data-bunny-mood]');
+    if(button) requestAnimationFrame(syncHomeSleep);
+  });
   syncHomeSleep();
   const bed=document.createElement('div');
   bed.className='cozy-sleep-bed';
