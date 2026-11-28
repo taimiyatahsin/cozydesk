@@ -6,6 +6,12 @@
   if(!panel||!nav)return;
   const style=document.createElement('style');
   style.textContent=`
+  #taskFilterPanel{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:4px 0 12px;padding:10px;border:1px solid #f0dce8;border-radius:16px;background:linear-gradient(120deg,#fff8fc,#f7f3ff)}
+  #taskFilterPanel input{flex:1 1 180px;min-width:0}
+  #taskFilterPanel select{flex:0 1 130px;min-width:110px}
+  #taskFilterSummary{flex:0 0 100%;font-size:11px;color:#a08799;padding:0 3px}
+  body.private #taskFilterPanel{filter:blur(9px);user-select:none;pointer-events:none}
+  @media(max-width:560px){#taskFilterPanel input,#taskFilterPanel select{flex:1 1 100%}}
   .cozy-command-trigger{border-radius:999px!important;padding:8px 12px!important;font-weight:800!important;white-space:nowrap}
   .cozy-command-backdrop{position:fixed;inset:0;z-index:9998;display:none;align-items:flex-start;justify-content:center;padding:12vh 18px 24px;background:rgba(66,43,64,.28);backdrop-filter:blur(8px)}
   .cozy-command-backdrop.open{display:flex}
@@ -30,6 +36,30 @@
   body.private #tab-planner .planner-hero,body.private #tab-planner .planner-card h3{filter:none}
   `;
   document.head.appendChild(style);
+  const taskList=$('#taskList'),taskTab=$('#tab-tasks');
+  if(taskList&&taskTab){
+    const bar=document.createElement('div');bar.id='taskFilterPanel';
+    bar.innerHTML='<input id="taskFilterSearch" type="search" aria-label="Search tasks" placeholder="Search your tasks…"><select id="taskFilterState" aria-label="Filter tasks"><option value="all">All tasks</option><option value="open">Open only</option><option value="done">Completed only</option></select><span id="taskFilterSummary" aria-live="polite"></span>';
+    taskTab.insertBefore(bar,taskList);
+    const search=$('#taskFilterSearch'),state=$('#taskFilterState'),summary=$('#taskFilterSummary');
+    function filterTasks(){
+      const q=search.value.trim().toLowerCase(),mode=state.value;
+      let visible=0,open=0,done=0;
+      if(typeof S!=='undefined'&&Array.isArray(S.tasks)){open=S.tasks.filter(t=>!t.done).length;done=S.tasks.filter(t=>t.done).length}
+      taskList.querySelectorAll('li[data-id]').forEach(li=>{
+        const checkbox=li.querySelector('input[type="checkbox"]'),isDone=!!checkbox?.checked;
+        const matchText=li.textContent.toLowerCase().includes(q),matchState=mode==='all'||(mode==='done'&&isDone)||(mode==='open'&&!isDone);
+        li.hidden=!(matchText&&matchState);if(!li.hidden)visible++;
+      });
+      summary.textContent=visible+' shown · '+open+' open · '+done+' completed';
+    }
+    search.addEventListener('input',filterTasks);state.addEventListener('change',filterTasks);
+    const baseRender=window.renderTasks;
+    if(typeof baseRender==='function'){
+      window.renderTasks=function(){baseRender();filterTasks()};
+    }
+    filterTasks();
+  }
   const trigger=document.createElement('button');
   trigger.type='button';trigger.className='cozy-command-trigger';trigger.textContent='⌕ Search';trigger.title='Quick search and switcher (Ctrl/⌘ + K)';trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-keyshortcuts','Control+K Meta+K');
   const quick=nav.querySelector('.quick-modes');
