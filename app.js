@@ -315,7 +315,7 @@ $('#backupFile').onchange = async (event) => {
         typeof data !== 'object' || Array.isArray(data) ||
         (data.tasks !== undefined && !Array.isArray(data.tasks)) ||
         (data.notes !== undefined && !Array.isArray(data.notes)) ||
-        (data.ext !== undefined && (!data.ext || typeof data.ext !== 'object' || Array.isArray(data.ext)))) {
+        (['ext','ext2','ext3'].some(key => data[key] !== undefined && (!data[key] || typeof data[key] !== 'object' || Array.isArray(data[key]))) || (data.mode !== undefined && (!data.mode || typeof data.mode !== 'object' || Array.isArray(data.mode)))) {
       throw new Error('Unsupported backup format');
     }
     if (!confirm('Restore this CozyDesk backup? Current data on this device will be replaced.')) return;
