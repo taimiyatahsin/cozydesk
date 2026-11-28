@@ -36,6 +36,7 @@
   // Recover reminders missed while the browser was asleep or the tab was suspended.
   // Fire only within a five-minute grace window; older reminders are quietly expired.
   const pad=n=>String(n).padStart(2,'0');
+  try{if(typeof S!=='undefined'&&!S.ext3){const saved=JSON.parse(localStorage.getItem('cozydesk.v1')||'{}');if(saved.ext3&&typeof saved.ext3==='object')S.ext3=saved.ext3}}catch(_){}
   function checkMissedReminders(){
     try{
       if(typeof S==='undefined'||!S.ext3||!Array.isArray(S.ext3.reminders))return;
