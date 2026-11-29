@@ -22,7 +22,7 @@ function loadState() {
           return {
             id, text: t.text.slice(0, 180),
             prio: ['high','med','low'].includes(t.prio) ? t.prio : 'med',
-            due: typeof t.due === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(t.due) ? t.due : '',
+            due: typeof t.due === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t.due) ? t.due : '',
             done: !!t.done
           };
         });
@@ -74,7 +74,11 @@ function mood(m) {
   const bunny = $('#bunnyStage');
   if (bunny) bunny.dataset.mood = state;
   document.body.dataset.bunnyMood = state;
-  document.querySelectorAll('.home-mood-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.bunnyMood === state));
+  document.querySelectorAll('.home-mood-btn').forEach((btn) => {
+    const active = btn.dataset.bunnyMood === state;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
   const status = $('#bunnyMoodStatus');
   if (status) status.textContent = ({ happy: 'Your bunny is happily cheering you on! ✨', focus: 'Locked in and focusing right beside you! 🎯', sleep: 'Shh… your bunny is taking a cozy nap. 💤', shy: 'Aww, you made your bunny blush! 🌸', surprised: 'Ooh! Something exciting just caught their eye! ✨' })[state];
 }
