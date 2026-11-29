@@ -18,11 +18,10 @@
       "main.js",
       "preload.js",
       "index.html",
-      "app.js",
-      "extra.js",
-      "extra2.js",
-      "styles.css",
-      "extra.css"
+      "*.js",
+      "*.css",
+      "manifest.webmanifest",
+      "assets/**/*"
     ],
     "win": {
       "target": "nsis"
