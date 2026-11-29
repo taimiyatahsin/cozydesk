@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/cozydesk-app-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/cozydesk-app-icon.svg">
 <link rel="stylesheet" href="styles.css?v=20261129e">
-<link rel="stylesheet" href="extra.css?v=20261129m">
+<link rel="stylesheet" href="extra.css?v=20261129n">
 </head><body>
 <div id="app">
   <nav>
@@ -29,7 +29,7 @@
   <main>
     <section id="pet">
       <div id="bubble"></div>
-      <div class="home-bunny-moods" role="group" aria-label="Bunny mood"><button type="button" class="home-mood-btn active" data-bunny-mood="happy">😊 Happy</button><button type="button" class="home-mood-btn" data-bunny-mood="focus">🎯 Focus</button><button type="button" class="home-mood-btn" data-bunny-mood="sleep">😴 Sleep</button><button type="button" class="home-mood-btn" data-bunny-mood="shy">😳 Shy</button><button type="button" class="home-mood-btn" data-bunny-mood="surprised">😲 Surprise</button></div><div class="bunny-stage" id="bunnyStage">
+      <div class="home-bunny-moods" role="group" aria-label="Bunny mood"><button type="button" class="home-mood-btn active" data-bunny-mood="happy" aria-pressed="true">😊 Happy</button><button type="button" class="home-mood-btn" data-bunny-mood="focus" aria-pressed="false">🎯 Focus</button><button type="button" class="home-mood-btn" data-bunny-mood="sleep" aria-pressed="false">😴 Sleep</button><button type="button" class="home-mood-btn" data-bunny-mood="shy" aria-pressed="false">😳 Shy</button><button type="button" class="home-mood-btn" data-bunny-mood="surprised" aria-pressed="false">😲 Surprise</button></div><div class="bunny-stage" id="bunnyStage">
 <div class="bunny-zzz-layer" aria-hidden="true"><span>z</span><span>Z</span><span>Zzz</span></div>
 
         <svg id="bunny" class="cozy-bunny-character bunny-artwork-refresh" viewBox="0 0 240 240" role="button" tabindex="0" aria-label="Pet your bunny" xmlns="http://www.w3.org/2000/svg">
@@ -69,7 +69,7 @@
 <g class="sleepy-nightcap" aria-hidden="true"><path d="M93 82 Q94 55 121 56 Q145 57 151 80 Q132 72 115 82 Q103 87 93 82Z" fill="#b9a8e8" stroke="#9885c5" stroke-width="2"/><path d="M101 74 Q119 63 143 74" fill="none" stroke="#fff0fb" stroke-width="3" stroke-linecap="round"/><circle cx="150" cy="58" r="8" fill="#fff0c9" stroke="#e8c88d" stroke-width="1.5"/><path d="M101 82q18 7 38-1" fill="none" stroke="#9885c5" stroke-width="2"/></g>
 </svg>
       </div>
-      <p id="bunnyMoodStatus" class="bunny-mood-status">Your bunny is happily cheering you on! ✨</p>
+      <p id="bunnyMoodStatus" class="bunny-mood-status" role="status" aria-live="polite">Your bunny is happily cheering you on! ✨</p>
       <div id="stats"><span id="lvl"></span><div class="bar"><div id="xpFill"></div></div><span id="xpTxt"></span></div>
     </section>
     <section id="panel">
@@ -92,7 +92,7 @@
       </div>
       <div class="tab" id="tab-timer">
         <h2>Timer</h2>
-        <div id="clock">25:00</div>
+        <div id="clock" role="timer" aria-label="Pomodoro timer">25:00</div>
         <div class="row"><button id="tFocus">Focus 25</button><button id="tBreak">Break 5</button><button id="tStart">Start / Pause</button><button id="tReset">Reset</button></div>
         <p class="muted" id="pomoCount"></p>
       </div>
@@ -113,12 +113,12 @@
     </section>
   </main>
 </div>
-<script src="app.js?v=20261129e"></script>
+<script src="app.js?v=20261129f"></script>
 <script src="extra.js?v=20261129a"></script>
 <script src="extra2.js?v=20261129a"></script>
 <script src="pwa.js?v=20261127a"></script>
 <script src="extra3.js?v=20261129c"></script>
 <script src="extra4.js?v=20261129b"></script>
 <script src="extra5.js?v=20261129b"></script>
-<script src="extra6.js?v=20261129e"></script>
+<script src="extra6.js?v=20261129f"></script>
 </body></html>
