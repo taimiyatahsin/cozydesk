@@ -10,18 +10,37 @@ function loadState() {
     const notes = Array.isArray(raw.notes) ? raw.notes : [];
     return {
       ...def, ...raw,
-      xp: Number.isFinite(+raw.xp) ? Math.max(0, +raw.xp) : 0,
-      pomos: Number.isFinite(+raw.pomos) ? Math.max(0, +raw.pomos) : 0,
-      tasks: tasks.filter(t => t && typeof t.text === 'string').map((t, i) => ({
-        id: safeId(t.id, 'task-' + i), text: t.text.slice(0, 180),
-        prio: ['high','med','low'].includes(t.prio) ? t.prio : 'med',
-        due: typeof t.due === 'string' ? t.due : '', done: !!t.done
-      })),
-      notes: notes.filter(n => n && typeof n.text === 'string').map((n, i) => ({
-        id: safeId(n.id, 'note-' + i), text: n.text.slice(0, 3000), pin: !!n.pin,
-        at: Number.isFinite(+n.at) ? +n.at : Date.now()
-      })),
-      mode: { ...def.mode, ...(raw.mode && typeof raw.mode === 'object' ? raw.mode : {}) }
+      xp: Number.isFinite(+raw.xp) ? Math.min(1000000000, Math.max(0, +raw.xp)) : 0,
+      pomos: Number.isFinite(+raw.pomos) ? Math.min(10000000, Math.max(0, Math.floor(+raw.pomos))) : 0,
+      tasks: (() => {
+        const seen = new Set();
+        return tasks.filter(t => t && typeof t.text === 'string').slice(0, 10000).map((t, i) => {
+          let id = safeId(t.id, 'task-' + i);
+          if (seen.has(id)) id = 'task-' + i;
+          while (seen.has(id)) id += '-copy';
+          seen.add(id);
+          return {
+            id, text: t.text.slice(0, 180),
+            prio: ['high','med','low'].includes(t.prio) ? t.prio : 'med',
+            due: typeof t.due === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(t.due) ? t.due : '',
+            done: !!t.done
+          };
+        });
+      })(),
+      notes: (() => {
+        const seen = new Set();
+        return notes.filter(n => n && typeof n.text === 'string').slice(0, 10000).map((n, i) => {
+          let id = safeId(n.id, 'note-' + i);
+          if (seen.has(id)) id = 'note-' + i;
+          while (seen.has(id)) id += '-copy';
+          seen.add(id);
+          return {
+            id, text: n.text.slice(0, 3000), pin: !!n.pin,
+            at: Number.isFinite(+n.at) ? Math.max(0, Math.min(Date.now() + 86400000, +n.at)) : Date.now()
+          };
+        });
+      })(),
+      mode: Object.fromEntries(Object.keys(def.mode).map(key => [key, !!(raw.mode && typeof raw.mode === 'object' && !Array.isArray(raw.mode) && raw.mode[key])]))
     };
   } catch (_) {
     return { ...def, tasks: [], notes: [], mode: { ...def.mode } };
@@ -85,7 +104,7 @@ function say(kind, force) {
 }
 // One low-frequency check (every 45s) instead of constant polling.
 setInterval(() => {
-  if (document.hidden) return;
+  if (document.hidden || S.mode.sleepy || $('#bunnyStage')?.dataset.mood === 'sleep') return;
   const idle = Date.now() - lastAct;
   if (idle > 600000) { mood('sad'); say('ignored'); }
   else if (Math.random() < 0.5) { mood(pick(['happy', 'curious', 'playful', 'bored'])); say('idle'); }
